@@ -1,58 +1,63 @@
-**ProductController.java**
+# **ProductController.java**
 
-@RequestMapping("/viewProduct/{id}")
-public String viewProduct(@PathVariable int id, Model model) {
-	Product product = productService.getProductById(id);
+    @RequestMapping("/viewProduct/{id}")
 
-	model.addAttribute("product", product);
+    public String viewProduct(@PathVariable int id, Model model) {
+	
+        Product product = productService.getProductById(id);
 
-	return "viewProduct";
-}
+        model.addAttribute("product", product);
+
+        return "viewProduct";
+    }
 
 **ProductService.java**
-public Product getProductById(int id) {
 
-	return productDao.getProductById(id);
-}
+    public Product getProductById(int id) {
 
-**ProductDat.java**
-public Product getProductById(int id) {
+        return productDao.getProductById(id);
+    }
+
+**ProductDao.java**
+
+    public Product getProductById(int id) {
 		
-	String sqlStatement = "select * from product where id=?";
+		String sqlStatement = "select * from product where id=?";
 
-	return jdbcTemplate.queryForObject(sqlStatement, new Object[] { id }, new RowMapper<Product>() {
+		return jdbcTemplate.queryForObject(sqlStatement, new Object[] { id }, new RowMapper<Product>() {
 
-		@Override
-		public Product mapRow(ResultSet rs, int rowNum) throws SQLException {
+			@Override
+			public Product mapRow(ResultSet rs, int rowNum) throws SQLException {
 
-			Product product = new Product();
+				Product product = new Product();
 
-			product.setId(rs.getInt("id"));
-			product.setName(rs.getString("name"));
-			product.setPrice(rs.getInt("price"));
-			product.setCategory(rs.getString("category"));
-			product.setManufacturer(rs.getString("manufacturer"));
-			product.setUnitInStock(rs.getInt("unitInStock"));
-			product.setDescription(rs.getString("description"));
+				product.setId(rs.getInt("id"));
+				product.setName(rs.getString("name"));
+				product.setPrice(rs.getInt("price"));
+				product.setCategory(rs.getString("category"));
+				product.setManufacturer(rs.getString("manufacturer"));
+				product.setUnitInStock(rs.getInt("unitInStock"));
+				product.setDescription(rs.getString("description"));
 
-			return product;
-		}
-	});
-}
+				return product;
+			}
+		});
+	}
+
 
 **tiles.xml**
 
-<definition name="viewProduct" extends="base">
-	<put-attribute name="title" value="Product Detail page" />
-	<put-attribute name="body" value="/WEB-INF/views/viewProduct.jsp" />
-</definition>
+    <definition name="viewProduct" extends="base">
+	    <put-attribute name="title" value="Product Detail page" />
+	    <put-attribute name="body" value="/WEB-INF/views/viewProduct.jsp" />
+    </definition>
 
 **viewProduct.jsp**
 
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-	pageEncoding="UTF-8"%>
-<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
-<div class="container-wrapper">
+    <%@ page language="java" contentType="text/html; charset=UTF-8"
+	    pageEncoding="UTF-8"%>
+    <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
+    <div class="container-wrapper">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-6">
@@ -75,6 +80,9 @@ public Product getProductById(int id) {
 		</div>
 	</div>
 </div>
+
+**### 실행화면**
+
 
 
 
