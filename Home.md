@@ -82,7 +82,7 @@
 </div>
 
 **### 실행화면**
-![](homework/src/main/webapp/resources/images/TV.jpg)# 
+
 
 
 
